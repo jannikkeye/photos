@@ -1,0 +1,41 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["AGENTS.md"],
+  "formatter": {
+    "prettier": {
+      "disabled": true
+    },
+    "biome": {
+      "disabled": true
+    },
+    "dprint": {
+      "command": ["dprint", "fmt", "$FILE"]
+    }
+  },
+  "permission": {
+    "bash": "ask",
+    "edit": "allow",
+    "write": "allow",
+    "read": "allow"
+  },
+  "command": {
+    "fmt": {
+      "template": "Run `dprint fmt` to format all files, then report any issues.",
+      "description": "Format code with dprint"
+    },
+    "lint": {
+      "template": "Run the project's linter and type checker, then report any issues found.",
+      "description": "Run linter and type checker"
+    }
+  },
+  "agent": {
+    "plan": {
+      "description": "Read-only planning agent — analyzes code and proposes changes without modifying files",
+      "tools": {
+        "write": false,
+        "edit": false,
+        "bash": false
+      }
+    }
+  }
+}
