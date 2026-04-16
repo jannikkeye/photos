@@ -60,10 +60,10 @@ chezmoi add ~/.newconfig      # Add a new file to chezmoi
 
 ## Key commands
 
-| Command | Purpose |
-|---|---|
-| `chezmoi init` | Initialize chezmoi on a new machine |
-| `chezmoi doctor` | Check setup for issues |
-| `chezmoi managed` | List managed files |
-| `chezmoi unmanaged` | List unmanaged files |
-| `chezmoi purge` | Remove chezmoi state |
+| Command             | Purpose                             |
+| ------------------- | ----------------------------------- |
+| `chezmoi init`      | Initialize chezmoi on a new machine |
+| `chezmoi doctor`    | Check setup for issues              |
+| `chezmoi managed`   | List managed files                  |
+| `chezmoi unmanaged` | List unmanaged files                |
+| `chezmoi purge`     | Remove chezmoi state                |

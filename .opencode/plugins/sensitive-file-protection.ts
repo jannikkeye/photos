@@ -19,8 +19,8 @@ export const SensitiveFileProtection: Plugin = async () => {
       for (const pattern of SENSITIVE_PATTERNS) {
         if (pattern.test(fileName) || pattern.test(filePath)) {
           throw new Error(
-            `Blocked: reading sensitive file "${filePath}" is not allowed. ` +
-              `Matched pattern: ${pattern}`,
+            `Blocked: reading sensitive file "${filePath}" is not allowed. `
+              + `Matched pattern: ${pattern}`,
           );
         }
       }

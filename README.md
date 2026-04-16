@@ -23,19 +23,19 @@ Located in `.opencode/plugins/`:
 
 Located in `.agents/skills/` with versions pinned in `skills-lock.json`:
 
-| Skill | Purpose |
-|-------|---------|
-| `design-an-interface` | Generate multiple interface designs for a module |
-| `grill-me` | Stress-test a plan or design through relentless questioning |
-| `improve-codebase-architecture` | Find architectural improvements |
-| `tdd` | Test-driven development with red-green-refactor |
-| `write-a-prd` | Create a product requirements document |
-| `prd-to-plan` | Break a PRD into a phased implementation plan |
-| `prd-to-issues` | Break a PRD into grabbable GitHub issues |
-| `triage-issue` | Triage a bug and create a GitHub issue with a fix plan |
-| `request-refactor-plan` | Plan a refactor with tiny commits |
-| `migrate-to-shoehorn` | Migrate `as` type assertions to @total-typescript/shoehorn |
-| `write-a-skill` | Create new agent skills |
+| Skill                           | Purpose                                                     |
+| ------------------------------- | ----------------------------------------------------------- |
+| `design-an-interface`           | Generate multiple interface designs for a module            |
+| `grill-me`                      | Stress-test a plan or design through relentless questioning |
+| `improve-codebase-architecture` | Find architectural improvements                             |
+| `tdd`                           | Test-driven development with red-green-refactor             |
+| `write-a-prd`                   | Create a product requirements document                      |
+| `prd-to-plan`                   | Break a PRD into a phased implementation plan               |
+| `prd-to-issues`                 | Break a PRD into grabbable GitHub issues                    |
+| `triage-issue`                  | Triage a bug and create a GitHub issue with a fix plan      |
+| `request-refactor-plan`         | Plan a refactor with tiny commits                           |
+| `migrate-to-shoehorn`           | Migrate `as` type assertions to @total-typescript/shoehorn  |
+| `write-a-skill`                 | Create new agent skills                                     |
 
 ## Getting started
 

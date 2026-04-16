@@ -20,8 +20,10 @@ export const GitGuard: Plugin = async () => {
 
       if (match) {
         throw new Error(
-          `Blocked: "git ${match[1]}" is not allowed. ` +
-            `Remote-changing git commands (${BLOCKED_GIT_SUBCOMMANDS.join(", ")}) are prohibited by the git-guard plugin.`,
+          `Blocked: "git ${match[1]}" is not allowed. `
+            + `Remote-changing git commands (${
+              BLOCKED_GIT_SUBCOMMANDS.join(", ")
+            }) are prohibited by the git-guard plugin.`,
         );
       }
     },

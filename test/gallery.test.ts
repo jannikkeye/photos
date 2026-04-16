@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { getPublicNonArchivedPhotos } from "~/lib/api/gallery";
-import { db } from "~/lib/db";
+import { getPublicNonArchivedPhotos } from "~/lib/api/gallery.server";
+import { db } from "~/lib/db/index.server";
 import { photos } from "~/lib/db/schema";
 
 describe("gallery API", () => {
@@ -15,7 +15,7 @@ describe("gallery API", () => {
         photographer: "-" as const,
         visibility: "public" as const,
         archived: false,
-        blurHash: "LEHV6nWB2yk8pyo0adR*.7kCMdnj",
+        placeholderDataUrl: "data:image/png;base64,iVBORw0KGgo=",
         uploadDate: new Date(now.getTime() - 2000),
         exif: null,
       },
@@ -24,7 +24,7 @@ describe("gallery API", () => {
         photographer: "j" as const,
         visibility: "public" as const,
         archived: false,
-        blurHash: "LEHV6nWB2yk8pyo0adR*.7kCMdnj",
+        placeholderDataUrl: "data:image/png;base64,iVBORw0KGgo=",
         uploadDate: new Date(now.getTime() - 1000),
         exif: null,
       },
@@ -33,7 +33,7 @@ describe("gallery API", () => {
         photographer: "a" as const,
         visibility: "private" as const,
         archived: false,
-        blurHash: "LEHV6nWB2yk8pyo0adR*.7kCMdnj",
+        placeholderDataUrl: "data:image/png;base64,iVBORw0KGgo=",
         uploadDate: now,
         exif: null,
       },
@@ -42,7 +42,7 @@ describe("gallery API", () => {
         photographer: "-" as const,
         visibility: "public" as const,
         archived: true,
-        blurHash: "LEHV6nWB2yk8pyo0adR*.7kCMdnj",
+        placeholderDataUrl: "data:image/png;base64,iVBORw0KGgo=",
         uploadDate: now,
         exif: null,
       },
@@ -51,7 +51,7 @@ describe("gallery API", () => {
         photographer: "j" as const,
         visibility: "public" as const,
         archived: false,
-        blurHash: "LEHV6nWB2yk8pyo0adR*.7kCMdnj",
+        placeholderDataUrl: "data:image/png;base64,iVBORw0KGgo=",
         uploadDate: now,
         exif: null,
       },

@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { decode } from "blurhash";
 import * as React from "react";
 import { galleryPhotosFn } from "~/lib/api/gallery";
 
@@ -45,9 +44,9 @@ function HomePage() {
             href={`/photo/${photo.id}`}
             style={{ textDecoration: "none", color: "inherit" }}
           >
-            <BlurHashImage
+            <PlaceholderImage
               src={`/images/${photo.filename}_thumb.webp`}
-              blurHash={photo.blurHash}
+              placeholder={photo.placeholderDataUrl}
               alt={`Foto ${photo.id}`}
             />
           </a>
@@ -57,35 +56,15 @@ function HomePage() {
   );
 }
 
-function BlurHashImage({
+function PlaceholderImage({
   src,
-  blurHash,
+  placeholder,
   alt,
 }: {
   src: string;
-  blurHash: string | null;
+  placeholder: string | null;
   alt: string;
 }) {
-  const canvasRef = React.useRef<HTMLCanvasElement>(null);
-
-  React.useEffect(() => {
-    if (!blurHash || !canvasRef.current) return;
-    const canvas = canvasRef.current;
-    const width = 200;
-    const height = 150;
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const pixels = decode(blurHash, width, height);
-    const imageData = new ImageData(
-      new Uint8ClampedArray(pixels.buffer as ArrayBuffer),
-      width,
-      height,
-    );
-    ctx.putImageData(imageData, 0, 0);
-  }, [blurHash]);
-
   const [loaded, setLoaded] = React.useState(false);
 
   return (
@@ -99,14 +78,16 @@ function BlurHashImage({
         background: "var(--color-bg-secondary)",
       }}
     >
-      {blurHash && !loaded && (
-        <canvas
-          ref={canvasRef}
+      {placeholder && !loaded && (
+        <img
+          src={placeholder}
+          alt=""
           style={{
+            position: "absolute",
+            inset: 0,
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            display: "block",
           }}
         />
       )}
@@ -116,15 +97,13 @@ function BlurHashImage({
         loading="lazy"
         onLoad={() => setLoaded(true)}
         style={{
+          position: "absolute",
+          inset: 0,
           width: "100%",
           height: "100%",
           objectFit: "cover",
-          display: "block",
           opacity: loaded ? 1 : 0,
           transition: "opacity 0.3s ease",
-          position: loaded ? "static" : "absolute",
-          top: 0,
-          left: 0,
         }}
       />
     </div>

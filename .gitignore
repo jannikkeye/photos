@@ -7,6 +7,19 @@ dist/
 build/
 out/
 target/
+.output/
+.nitro/
+.tanstack/
+
+# Database
+data/
+
+# Generated images
+public/images/
+
+# Drizzle
+drizzle/meta/
+drizzle/*.sql
 
 # Environment files
 .env

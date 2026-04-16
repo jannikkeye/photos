@@ -31,6 +31,7 @@ This is an AI-driven project using [opencode](https://opencode.ai). The codebase
 ## Skills
 
 Available skills can be invoked with `/skill <name>`:
+
 - `design-an-interface` — Generate multiple interface designs for a module
 - `grill-me` — Stress-test a plan or design through relentless questioning
 - `improve-codebase-architecture` — Find architectural improvements
